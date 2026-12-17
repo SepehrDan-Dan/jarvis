@@ -45,10 +45,9 @@ jobs:
           key: llama-server-three-abis-${{ env.LLAMA_CPP_REF }}-${{ hashFiles('scripts/build-llama-android.sh') }}
 
       - name: Build on-device model runtimes
-        id: llama-build
-        if: steps.llama-cache.outputs.cache-hit != 'true'
-        continue-on-error: true
-        run: bash scripts/build-llama-android.sh
+      id: llama-build
+      if: steps.llama-cache.outputs.cache-hit != 'true'
+  run: bash scripts/build-llama-android.sh arm64-v8a
 
       - name: Cache completed native builds
         if: steps.llama-build.outcome == 'success'
