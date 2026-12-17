@@ -46,7 +46,7 @@ jobs:
 
       - name: Build on-device model runtimes
       id: llama-build
-      if: steps.llama-cache.outputs.cache-hit != 'true'
+      if: steps.llama-cache.outputs.cache-hit !='true'
       run: bash scripts/build-llama-android.sh
 
       - name: Cache completed native builds
